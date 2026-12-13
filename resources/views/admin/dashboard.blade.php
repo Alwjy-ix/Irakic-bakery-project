@@ -7,48 +7,48 @@
     {{-- 4 Kartu Ringkasan sesuai PRD 4.2.2 --}}
     <div class="row g-3 g-lg-4 mb-4">
         <div class="col-12 col-sm-6 col-xl-3">
-            <div class="stat-card p-3 p-lg-4 h-100 d-flex align-items-center justify-content-between">
+            <div class="stat-card dashboard-stat-card p-3 p-lg-4 h-100 d-flex align-items-center justify-content-between">
                 <div>
-                    <span class="text-muted small fw-semibold d-block mb-1">Total Produk</span>
-                    <span class="h2 fw-bold text-primary mb-0">{{ $totalProducts }}</span>
+                    <span class="dashboard-stat-label d-block mb-1">Total Produk</span>
+                    <span class="dashboard-stat-value h2 mb-0">{{ $totalProducts }}</span>
                 </div>
-                <span class="stat-icon bg-primary-subtle text-primary">
+                <span class="stat-icon dashboard-stat-icon" aria-hidden="true">
                     <i class="bi bi-basket2-fill"></i>
                 </span>
             </div>
         </div>
 
         <div class="col-12 col-sm-6 col-xl-3">
-            <div class="stat-card p-3 p-lg-4 h-100 d-flex align-items-center justify-content-between">
+            <div class="stat-card dashboard-stat-card p-3 p-lg-4 h-100 d-flex align-items-center justify-content-between">
                 <div>
-                    <span class="text-muted small fw-semibold d-block mb-1">Total Produk Aktif</span>
-                    <span class="h2 fw-bold text-success mb-0">{{ $activeProducts }}</span>
+                    <span class="dashboard-stat-label d-block mb-1">Total Produk Aktif</span>
+                    <span class="dashboard-stat-value h2 mb-0">{{ $activeProducts }}</span>
                 </div>
-                <span class="stat-icon bg-success-subtle text-success">
+                <span class="stat-icon dashboard-stat-icon" aria-hidden="true">
                     <i class="bi bi-check-circle-fill"></i>
                 </span>
             </div>
         </div>
 
         <div class="col-12 col-sm-6 col-xl-3">
-            <div class="stat-card p-3 p-lg-4 h-100 d-flex align-items-center justify-content-between">
+            <div class="stat-card dashboard-stat-card p-3 p-lg-4 h-100 d-flex align-items-center justify-content-between">
                 <div>
-                    <span class="text-muted small fw-semibold d-block mb-1">Total Kategori</span>
-                    <span class="h2 fw-bold text-warning mb-0">{{ $totalCategories }}</span>
+                    <span class="dashboard-stat-label d-block mb-1">Total Kategori</span>
+                    <span class="dashboard-stat-value h2 mb-0">{{ $totalCategories }}</span>
                 </div>
-                <span class="stat-icon bg-warning-subtle text-warning">
+                <span class="stat-icon dashboard-stat-icon" aria-hidden="true">
                     <i class="bi bi-tags-fill"></i>
                 </span>
             </div>
         </div>
 
         <div class="col-12 col-sm-6 col-xl-3">
-            <div class="stat-card p-3 p-lg-4 h-100 d-flex align-items-center justify-content-between">
+            <div class="stat-card dashboard-stat-card p-3 p-lg-4 h-100 d-flex align-items-center justify-content-between">
                 <div>
-                    <span class="text-muted small fw-semibold d-block mb-1">Total Testimoni</span>
-                    <span class="h2 fw-bold text-dark mb-0">{{ $totalTestimonials }}</span>
+                    <span class="dashboard-stat-label d-block mb-1">Total Testimoni</span>
+                    <span class="dashboard-stat-value h2 mb-0">{{ $totalTestimonials }}</span>
                 </div>
-                <span class="stat-icon" style="background-color: var(--irakic-gold-soft); color: var(--irakic-maroon);">
+                <span class="stat-icon dashboard-stat-icon" aria-hidden="true">
                     <i class="bi bi-chat-quote-fill"></i>
                 </span>
             </div>
@@ -58,9 +58,12 @@
     {{-- 2 Grafik Dashboard sesuai PRD 4.2.3 --}}
     <div class="row g-4 mb-4">
         <div class="col-12 col-lg-7">
-            <div class="card border-0 rounded-4 shadow-sm h-100">
-                <div class="card-header bg-white border-bottom py-3 px-4">
-                    <h2 class="h5 fw-bold text-primary mb-0">Jumlah Produk Berdasarkan Kategori</h2>
+            <div class="card dashboard-panel h-100">
+                <div class="card-header dashboard-panel-header">
+                    <div>
+                        <h2 class="h5 fw-bold mb-1">Produk per Kategori</h2>
+                        <p class="small text-muted mb-0">Jumlah produk pada setiap kategori.</p>
+                    </div>
                 </div>
                 <div class="card-body p-4">
                     <div style="height: 290px;">
@@ -71,9 +74,12 @@
         </div>
 
         <div class="col-12 col-lg-5">
-            <div class="card border-0 rounded-4 shadow-sm h-100">
-                <div class="card-header bg-white border-bottom py-3 px-4">
-                    <h2 class="h5 fw-bold text-primary mb-0">Status Produk</h2>
+            <div class="card dashboard-panel h-100">
+                <div class="card-header dashboard-panel-header">
+                    <div>
+                        <h2 class="h5 fw-bold mb-1">Status Produk</h2>
+                        <p class="small text-muted mb-0">Perbandingan produk aktif dan tidak aktif.</p>
+                    </div>
                 </div>
                 <div class="card-body p-4 d-flex flex-column align-items-center justify-content-center">
                     <div style="height: 240px; width: 100%; max-width: 280px;">
@@ -89,28 +95,31 @@
     </div>
 
     {{-- Produk Terbaru & Akses Cepat --}}
-    <div class="card border-0 rounded-4 shadow-sm">
-        <div class="card-header bg-white border-bottom py-3 px-4 d-flex flex-wrap justify-content-between align-items-center gap-2">
-            <h2 class="h5 fw-bold text-primary mb-0">Produk Terbaru</h2>
-            <div class="d-flex gap-2">
-                <a href="{{ route('admin.products.create') }}" class="btn btn-maroon btn-sm rounded-pill px-3">
-                    <i class="bi bi-plus-lg me-1"></i>Tambah Produk
+    <div class="card dashboard-panel dashboard-recent-products">
+        <div class="card-header dashboard-panel-header d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <h2 class="h5 fw-bold mb-1">Produk Terbaru</h2>
+                <p class="small text-muted mb-0">Produk yang terakhir ditambahkan ke katalog.</p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{{ route('admin.products.create') }}" class="btn btn-maroon rounded-pill px-3 dashboard-header-action">
+                    Tambah Produk
                 </a>
-                <a href="{{ route('admin.products.index') }}" class="btn btn-outline-primary btn-sm rounded-pill px-3">
-                    Kelola Semua
+                <a href="{{ route('admin.products.index') }}" class="btn btn-outline-primary rounded-pill px-3 dashboard-header-action">
+                    Lihat Semua Produk
                 </a>
             </div>
         </div>
         <div class="table-responsive">
-            <table class="table align-middle mb-0">
-                <thead class="table-light">
+            <table class="table dashboard-table align-middle mb-0">
+                <thead>
                     <tr>
-                        <th>Produk</th>
-                        <th>Kategori</th>
-                        <th>Harga Dasar</th>
-                        <th>Publikasi</th>
-                        <th>Ketersediaan</th>
-                        <th class="text-end">Aksi</th>
+                        <th scope="col">Produk</th>
+                        <th scope="col">Kategori</th>
+                        <th scope="col">Harga Produk</th>
+                        <th scope="col">Status Produk</th>
+                        <th scope="col">Ketersediaan</th>
+                        <th scope="col" class="text-end">Tindakan</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -140,8 +149,8 @@
                                 </span>
                             </td>
                             <td class="text-end">
-                                <a href="{{ route('admin.products.edit', $product) }}" class="btn btn-sm btn-outline-primary rounded-pill">
-                                    Edit
+                                <a href="{{ route('admin.products.edit', $product) }}" class="btn btn-outline-primary rounded-pill dashboard-table-action" aria-label="Ubah produk {{ $product->name }}">
+                                    Ubah Produk
                                 </a>
                             </td>
                         </tr>

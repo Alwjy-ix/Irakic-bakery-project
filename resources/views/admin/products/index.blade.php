@@ -4,25 +4,24 @@
 @section('page_title', 'Kelola Produk & Variasi')
 
 @section('content')
-    <div class="card border-0 rounded-4 shadow-sm mb-4">
-        <div class="card-body p-3 p-lg-4">
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
-                <div>
-                    <h2 class="h5 fw-bold text-primary mb-1">Daftar Produk</h2>
-                    <p class="small text-muted mb-0">Kelola produk, status publikasi, ketersediaan, produk unggulan, dan variasi harga.</p>
-                </div>
-                <a href="{{ route('admin.products.create') }}" class="btn btn-maroon rounded-pill px-4">
-                    <i class="bi bi-plus-lg me-1"></i>Tambah Produk
-                </a>
+    <div class="admin-card mb-4">
+        <div class="admin-card-header d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <h2 class="h5 fw-bold mb-1">Daftar Produk</h2>
+                <p class="small text-muted mb-0">Cari produk dan atur tampilannya di katalog.</p>
             </div>
-
+            <a href="{{ route('admin.products.create') }}" class="btn btn-maroon px-4">
+                Tambah Produk
+            </a>
+        </div>
+        <div class="card-body p-3 p-lg-4">
             <form method="GET" action="{{ route('admin.products.index') }}" class="row g-2 align-items-end">
                 <div class="col-12 col-md-4">
-                    <label for="search" class="form-label small text-muted mb-1">Cari Produk</label>
+                    <label for="search" class="form-label small fw-semibold mb-1">Cari Produk</label>
                     <input type="search" class="form-control" id="search" name="search" value="{{ $search }}" placeholder="Nama produk...">
                 </div>
                 <div class="col-12 col-sm-6 col-md-3">
-                    <label for="category_id" class="form-label small text-muted mb-1">Kategori</label>
+                    <label for="category_id" class="form-label small fw-semibold mb-1">Kategori</label>
                     <select class="form-select" id="category_id" name="category_id">
                         <option value="">Semua Kategori</option>
                         @foreach($categories as $category)
@@ -33,7 +32,7 @@
                     </select>
                 </div>
                 <div class="col-12 col-sm-6 col-md-3">
-                    <label for="publication_status" class="form-label small text-muted mb-1">Status Publikasi</label>
+                    <label for="publication_status" class="form-label small fw-semibold mb-1">Status Publikasi</label>
                     <select class="form-select" id="publication_status" name="publication_status">
                         <option value="">Semua Status</option>
                         <option value="active" @selected($status === 'active')>Aktif</option>
@@ -41,25 +40,29 @@
                     </select>
                 </div>
                 <div class="col-12 col-md-2 d-flex gap-2">
-                    <button type="submit" class="btn btn-outline-primary flex-grow-1">Filter</button>
-                    <a href="{{ route('admin.products.index') }}" class="btn btn-light border" title="Reset"><i class="bi bi-arrow-counterclockwise"></i></a>
+                    <button type="submit" class="btn btn-outline-primary flex-grow-1">Terapkan Filter</button>
+                    <a href="{{ route('admin.products.index') }}" class="btn btn-light border" title="Reset filter" aria-label="Reset filter">Reset</a>
                 </div>
             </form>
         </div>
     </div>
 
-    <div class="card border-0 rounded-4 shadow-sm">
+    <div class="admin-card">
+        <div class="admin-card-header">
+            <h2 class="h5 fw-bold mb-1">Produk</h2>
+            <p class="small text-muted mb-0">Status memberi tahu kondisi saat ini; tombol di sampingnya mengubah kondisi tersebut.</p>
+        </div>
         <div class="table-responsive">
-            <table class="table align-middle mb-0">
-                <thead class="table-light">
+            <table class="table admin-data-table products-table align-middle mb-0">
+                <thead>
                     <tr>
-                        <th>Produk</th>
-                        <th>Kategori</th>
-                        <th>Harga</th>
-                        <th>Publikasi</th>
-                        <th>Ketersediaan</th>
-                        <th>Unggulan</th>
-                        <th class="text-end">Aksi</th>
+                        <th scope="col">Produk</th>
+                        <th scope="col">Kategori</th>
+                        <th scope="col">Harga</th>
+                        <th scope="col">Publikasi</th>
+                        <th scope="col">Ketersediaan</th>
+                        <th scope="col">Unggulan</th>
+                        <th scope="col" class="text-end">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -82,39 +85,54 @@
                                 <form method="POST" action="{{ route('admin.products.toggle-publication', $product) }}">
                                     @csrf
                                     @method('PATCH')
-                                    <button type="submit" class="btn btn-sm rounded-pill {{ $product->isActive() ? 'btn-success' : 'btn-outline-secondary' }}">
-                                        {{ $product->isActive() ? 'Aktif' : 'Tidak Aktif' }}
-                                    </button>
+                                    <div class="product-status-control">
+                                        <span class="badge {{ $product->isActive() ? 'product-status-positive' : 'product-status-muted' }}">
+                                            {{ $product->isActive() ? 'Aktif' : 'Tidak Aktif' }}
+                                        </span>
+                                        <button type="submit" class="btn btn-sm btn-outline-primary product-status-action" aria-label="{{ $product->isActive() ? 'Sembunyikan '.$product->name.' dari katalog' : 'Tampilkan '.$product->name.' di katalog' }}" title="{{ $product->isActive() ? 'Klik untuk menyembunyikan dari katalog' : 'Klik untuk menampilkan di katalog' }}">
+                                            {{ $product->isActive() ? 'Sembunyikan' : 'Tampilkan' }}
+                                        </button>
+                                    </div>
                                 </form>
                             </td>
                             <td>
                                 <form method="POST" action="{{ route('admin.products.toggle-availability', $product) }}">
                                     @csrf
                                     @method('PATCH')
-                                    <button type="submit" class="btn btn-sm rounded-pill {{ $product->isAvailable() ? 'btn-outline-success' : 'btn-outline-warning text-dark' }}">
-                                        {{ $product->isAvailable() ? 'Tersedia' : 'Tidak Tersedia' }}
-                                    </button>
+                                    <div class="product-status-control">
+                                        <span class="badge {{ $product->isAvailable() ? 'product-status-positive' : 'product-status-muted' }}">
+                                            {{ $product->isAvailable() ? 'Tersedia' : 'Tidak Tersedia' }}
+                                        </span>
+                                        <button type="submit" class="btn btn-sm btn-outline-primary product-status-action" aria-label="{{ $product->isAvailable() ? 'Tandai '.$product->name.' tidak tersedia' : 'Tandai '.$product->name.' tersedia' }}" title="{{ $product->isAvailable() ? 'Klik untuk menandai produk tidak tersedia' : 'Klik untuk menandai produk tersedia' }}">
+                                            {{ $product->isAvailable() ? 'Tandai tidak tersedia' : 'Tandai tersedia' }}
+                                        </button>
+                                    </div>
                                 </form>
                             </td>
                             <td>
                                 <form method="POST" action="{{ route('admin.products.toggle-featured', $product) }}">
                                     @csrf
                                     @method('PATCH')
-                                    <button type="submit" class="btn btn-sm rounded-pill {{ $product->is_featured ? 'btn-warning text-dark fw-semibold' : 'btn-outline-secondary' }}" title="Ubah status produk unggulan">
-                                        <i class="bi {{ $product->is_featured ? 'bi-star-fill' : 'bi-star' }}"></i>
-                                    </button>
+                                    <div class="product-status-control">
+                                        <span class="badge {{ $product->is_featured ? 'product-status-featured' : 'product-status-muted' }}">
+                                            {{ $product->is_featured ? 'Unggulan' : 'Bukan unggulan' }}
+                                        </span>
+                                        <button type="submit" class="btn btn-sm btn-outline-primary product-status-action" aria-label="{{ $product->is_featured ? 'Hapus '.$product->name.' dari produk unggulan' : 'Jadikan '.$product->name.' produk unggulan' }}" title="{{ $product->is_featured ? 'Klik untuk menghapus dari produk unggulan' : 'Klik untuk menjadikan produk unggulan' }}">
+                                            {{ $product->is_featured ? 'Hapus unggulan' : 'Jadikan unggulan' }}
+                                        </button>
+                                    </div>
                                 </form>
                             </td>
                             <td class="text-end">
-                                <div class="d-inline-flex gap-1">
-                                    <a href="{{ route('admin.products.edit', $product) }}" class="btn btn-sm btn-outline-primary rounded-pill px-3">
-                                        <i class="bi bi-pencil me-1"></i>Edit
+                                <div class="product-row-actions">
+                                    <a href="{{ route('admin.products.edit', $product) }}" class="btn btn-sm btn-outline-primary product-row-action">
+                                        Edit
                                     </a>
-                                    <form method="POST" action="{{ route('admin.products.destroy', $product) }}" onsubmit="return confirm('Yakin ingin menghapus produk ini?');">
+                                    <form method="POST" action="{{ route('admin.products.destroy', $product) }}" onsubmit="return confirm(@js('Yakin ingin menghapus produk “'.$product->name.'”?'));">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3">
-                                            <i class="bi bi-trash"></i>
+                                        <button type="submit" class="btn btn-sm btn-outline-danger product-row-action">
+                                            Hapus
                                         </button>
                                     </form>
                                 </div>

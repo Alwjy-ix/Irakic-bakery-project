@@ -47,36 +47,29 @@
 
     {{-- 2. HERO BANNER --}}
     <header id="beranda" class="irakic-hero py-5 py-lg-6">
-        <div class="container position-relative z-1 py-lg-4">
-            <div class="row align-items-center g-4 g-lg-5">
-                <div class="col-lg-6 animate-fade-up">
-                    <span class="badge rounded-pill px-3 py-2 mb-3 text-dark fw-bold" style="background-color: var(--irakic-gold);">
-                        <i class="bi bi-geo-alt-fill me-1"></i>Palembang • Bakery, Pempek & Coffee
-                    </span>
+        <div class="container py-lg-4">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 col-xl-9 text-center">
                     <h1 class="display-4 fw-bold text-white mb-3">{{ $store->headline }}</h1>
-                    <p class="lead text-white-50 mb-4 fs-5">{{ $store->slogan }}</p>
+                    <p class="lead text-white mb-4 fs-5">{{ $store->slogan }}</p>
 
-                    <div class="d-flex flex-wrap gap-3 mb-4">
-                        <a href="#katalog" class="btn btn-gold btn-lg rounded-pill px-4 shadow-sm">
+                    <div class="d-flex flex-column flex-sm-row justify-content-center align-items-stretch gap-3">
+                        <a href="#katalog" class="btn btn-gold btn-lg rounded-pill px-4">
                             <i class="bi bi-basket2-fill me-2"></i>Lihat Katalog
                         </a>
-                        <a href="{{ $store->shopee_store_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-shopee btn-lg rounded-pill px-4 shadow-sm">
+                        <a href="{{ $store->shopee_store_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-lg rounded-pill px-4">
                             <i class="bi bi-bag-check-fill me-2"></i>Beli di Shopee
                         </a>
                     </div>
-
-                    <div class="d-flex flex-wrap gap-4 pt-2 text-white-50 small">
-                        <span><i class="bi bi-clock text-warning me-1"></i>{{ $store->operational_hours }}</span>
-                        <span><i class="bi bi-whatsapp text-warning me-1"></i>{{ $store->whatsapp }}</span>
-                    </div>
                 </div>
-
-                <div class="col-lg-6 animate-fade-up">
+            </div>
+            <div class="row mt-4 mt-lg-5">
+                <div class="col-12">
                     <div class="irakic-hero-banner-frame">
                         @if($store->hero_banner_url)
                             <img src="{{ $store->hero_banner_url }}" alt="Banner {{ $store->store_name }}">
                         @else
-                            <div class="p-5 text-center text-white">
+                            <div class="irakic-hero-banner-fallback text-center text-white">
                                 <h2 class="h3">{{ $store->store_name }}</h2>
                                 <p class="mb-0">{{ $store->slogan }}</p>
                             </div>
@@ -88,30 +81,24 @@
     </header>
 
     {{-- 3. PROFIL TOKO --}}
-    <section id="profil" class="section-ivory py-5">
+    <section id="profil" class="section-ivory section-profile py-5">
         <div class="container py-lg-4">
             <div class="row g-4 g-lg-5 align-items-start">
                 <div class="col-lg-6">
-                    <span class="section-eyebrow mb-3">
-                        <i class="bi bi-shop-window"></i>Profil Toko
-                    </span>
-                    <h2 class="display-6 fw-bold text-primary mb-3">Mengenal {{ $store->store_name }}</h2>
-                    <p class="fs-5 text-dark mb-3">{{ $store->description }}</p>
+                    <span class="section-kicker">Profil Toko</span>
+                    <h2 class="section-title section-title-profile">Mengenal {{ $store->store_name }}</h2>
+                    <p class="profile-description fs-5 text-dark mb-4">{{ $store->description }}</p>
 
                     @if($store->history)
-                        <div class="p-3 p-md-4 rounded-4 bg-white border mb-3">
-                            <h3 class="h6 fw-bold text-primary text-uppercase mb-2">
-                                <i class="bi bi-book-half me-2"></i>Cerita Berdirinya Irakic
-                            </h3>
+                        <div class="profile-story mb-3">
+                            <h3 class="h6 fw-bold text-primary mb-2">Cerita Berdirinya Irakic</h3>
                             <p class="text-muted mb-0">{{ $store->history }}</p>
                         </div>
                     @endif
 
                     @if($store->product_summary)
-                        <div class="p-3 p-md-4 rounded-4 border" style="background-color: var(--irakic-cream);">
-                            <h3 class="h6 fw-bold text-primary text-uppercase mb-2">
-                                <i class="bi bi-cup-hot me-2"></i>Produk yang Kami Sajikan
-                            </h3>
+                        <div class="profile-product-summary">
+                            <h3 class="h6 fw-bold text-primary mb-2">Produk yang Kami Sajikan</h3>
                             <p class="text-dark mb-0">{{ $store->product_summary }}</p>
                         </div>
                     @endif
@@ -121,19 +108,14 @@
                     <div class="p-4 p-lg-5 rounded-4 bg-white border shadow-sm">
                         <h3 class="h4 fw-bold text-primary mb-4">Keunggulan Produk Irakic</h3>
                         <div class="row g-3">
-                            @forelse($store->advantage_list as $index => $advantage)
+                            @forelse($store->advantage_list as $advantage)
                                 @php
                                     $parts = explode('—', $advantage, 2);
                                     $advTitle = trim($parts[0]);
                                     $advDesc = isset($parts[1]) ? trim($parts[1]) : null;
-                                    $icons = ['bi-award-fill', 'bi-heart-fill', 'bi-stars', 'bi-house-heart-fill'];
-                                    $icon = $icons[$index % count($icons)];
                                 @endphp
                                 <div class="col-12 col-sm-6">
-                                    <div class="p-3 rounded-3 h-100" style="background-color: var(--irakic-ivory); border: 1px solid var(--irakic-border);">
-                                        <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-2 text-primary" style="width: 40px; height: 40px; background-color: var(--irakic-gold-soft);">
-                                            <i class="bi {{ $icon }}"></i>
-                                        </div>
+                                    <div class="advantage-item p-3 h-100">
                                         <h4 class="h6 fw-bold mb-1">{{ $advTitle }}</h4>
                                         @if($advDesc)
                                             <p class="small text-muted mb-0">{{ $advDesc }}</p>
@@ -152,17 +134,15 @@
 
     {{-- 4. PRODUK UNGGULAN --}}
     @if($featuredProducts->isNotEmpty())
-        <section id="unggulan" class="section-cream py-5">
+        <section id="unggulan" class="section-cream section-featured py-5">
             <div class="container py-lg-4">
-                <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+                <div class="featured-heading d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
                     <div>
-                        <span class="section-eyebrow mb-2">
-                            <i class="bi bi-star-fill"></i>Pilihan Favorit
-                        </span>
-                        <h2 class="display-6 fw-bold text-primary mb-0">Produk Unggulan</h2>
+                        <span class="section-kicker">Pilihan Favorit</span>
+                        <h2 class="section-title section-title-featured mb-0">Produk Unggulan</h2>
                     </div>
                     <a href="#katalog" class="btn btn-outline-primary rounded-pill px-4">
-                        Lihat Semua Katalog <i class="bi bi-arrow-down ms-1"></i>
+                        Lihat Semua Katalog
                     </a>
                 </div>
 
@@ -178,34 +158,31 @@
     @endif
 
     {{-- 5. KATALOG PRODUK --}}
-    <section id="katalog" class="section-ivory py-5">
+    <section id="katalog" class="section-ivory section-catalog py-5">
         <div class="container py-lg-4">
-            <div class="text-center max-w-2xl mx-auto mb-4">
-                <span class="section-eyebrow mb-2">
-                    <i class="bi bi-grid-fill"></i>Katalog Resmi
-                </span>
-                <h2 class="display-6 fw-bold text-primary mb-2">Katalog Produk Irakic</h2>
-                <p class="text-muted mb-0">
+            <div class="catalog-heading mb-4">
+                <div>
+                    <span class="section-kicker">Katalog Resmi</span>
+                    <h2 class="section-title section-title-catalog mb-0">Katalog Produk Irakic</h2>
+                </div>
+                <p class="section-copy mb-0">
                     Cari produk favorit Anda, pilih kategori, dan klik detail untuk melihat pilihan variasi serta tautan pembelian Shopee.
                 </p>
             </div>
 
             {{-- Filter & Search Bar --}}
-            <form id="catalogFilterForm" action="{{ route('home') }}#katalog" method="GET" class="card border-0 shadow-sm rounded-4 p-3 p-md-4 mb-4">
+            <form id="catalogFilterForm" action="{{ route('home') }}#katalog" method="GET" class="catalog-filter-panel card rounded-4 p-3 p-md-4 mb-4">
                 <div class="row g-3 align-items-end">
                     <div class="col-12 col-md-5">
                         <label for="catalogSearch" class="form-label small fw-semibold text-muted">Cari Nama Produk</label>
-                        <div class="input-group">
-                            <span class="input-group-text bg-white"><i class="bi bi-search text-primary"></i></span>
-                            <input
-                                type="search"
-                                class="form-control"
-                                id="catalogSearch"
-                                name="search"
-                                value="{{ $search }}"
-                                placeholder="Contoh: Roti Tawar, Pempek, Kopi..."
-                            >
-                        </div>
+                        <input
+                            type="search"
+                            class="form-control"
+                            id="catalogSearch"
+                            name="search"
+                            value="{{ $search }}"
+                            placeholder="Contoh: Roti Tawar, Pempek, Kopi..."
+                        >
                     </div>
 
                     <div class="col-12 col-sm-6 col-md-3">
@@ -230,9 +207,7 @@
                     </div>
 
                     <div class="col-12 col-md-2 d-grid">
-                        <button type="submit" class="btn btn-maroon">
-                            <i class="bi bi-funnel me-1"></i>Terapkan
-                        </button>
+                        <button type="submit" class="btn btn-maroon">Terapkan Filter</button>
                     </div>
                 </div>
             </form>
@@ -245,14 +220,16 @@
 
     {{-- 6. PROMOSI --}}
     @if($promotions->isNotEmpty())
-        <section id="promosi" class="section-cream py-5">
+        <section id="promosi" class="section-cream section-promotions py-5">
             <div class="container py-lg-4">
-                <div class="text-center mb-4">
-                    <span class="section-eyebrow mb-2">
-                        <i class="bi bi-megaphone-fill"></i>Penawaran Spesial
-                    </span>
-                    <h2 class="display-6 fw-bold text-primary mb-2">Promosi Irakic Bakery</h2>
-                    <p class="text-muted mb-0">Dapatkan penawaran menarik langsung di toko maupun melalui Shopee kami.</p>
+                <div class="promotions-heading row align-items-end g-3 mb-4">
+                    <div class="col-lg-7">
+                        <span class="section-kicker">Penawaran Spesial</span>
+                        <h2 class="section-title section-title-promotions mb-0">Promosi Irakic Bakery</h2>
+                    </div>
+                    <div class="col-lg-5">
+                        <p class="section-copy mb-0">Dapatkan penawaran menarik langsung di toko maupun melalui Shopee kami.</p>
+                    </div>
                 </div>
 
                 <div class="row g-4 justify-content-center">
@@ -266,8 +243,8 @@
                                 @endif
                                 <div class="p-4 d-flex flex-column flex-grow-1">
                                     @if($promo->period)
-                                        <span class="badge rounded-pill align-self-start mb-2 text-dark" style="background-color: var(--irakic-gold-soft);">
-                                            <i class="bi bi-calendar-event me-1"></i>{{ $promo->period }}
+                                        <span class="promotion-period align-self-start mb-2">
+                                            {{ $promo->period }}
                                         </span>
                                     @endif
                                     <h3 class="h4 fw-bold text-primary mb-2">{{ $promo->title }}</h3>
@@ -283,32 +260,27 @@
 
     {{-- 7. TESTIMONI PELANGGAN --}}
     @if($testimonials->isNotEmpty())
-        <section id="testimoni" class="section-ivory py-5">
+        <section id="testimoni" class="section-ivory section-testimonials py-5">
             <div class="container py-lg-4">
-                <div class="text-center mb-4">
-                    <span class="section-eyebrow mb-2">
-                        <i class="bi bi-chat-quote-fill"></i>Kata Pelanggan
-                    </span>
-                    <h2 class="display-6 fw-bold text-primary mb-2">Testimoni Pelanggan</h2>
-                    <p class="text-muted mb-0">Pengalaman keluarga Palembang bersama produk {{ $store->store_name }}.</p>
+                <div class="testimonials-heading row align-items-end g-3 mb-4">
+                    <div class="col-lg-7">
+                        <span class="section-kicker">Kata Pelanggan</span>
+                        <h2 class="section-title section-title-testimonials mb-0">Testimoni Pelanggan</h2>
+                    </div>
+                    <div class="col-lg-5">
+                        <p class="section-copy mb-0">Pengalaman keluarga Palembang bersama produk {{ $store->store_name }}.</p>
+                    </div>
                 </div>
 
                 <div class="row g-4">
                     @foreach($testimonials as $testimonial)
                         <div class="col-12 col-md-4">
-                            <div class="irakic-card h-100 p-4 d-flex flex-column justify-content-between">
+                            <div class="testimonial-card h-100 p-4 d-flex flex-column justify-content-between">
                                 <div>
-                                    <div class="text-warning mb-3">
-                                        <i class="bi bi-star-fill"></i>
-                                        <i class="bi bi-star-fill"></i>
-                                        <i class="bi bi-star-fill"></i>
-                                        <i class="bi bi-star-fill"></i>
-                                        <i class="bi bi-star-fill"></i>
-                                    </div>
-                                    <p class="fst-italic text-dark mb-4">"{{ $testimonial->content }}"</p>
+                                    <p class="testimonial-quote mb-4">"{{ $testimonial->content }}"</p>
                                 </div>
-                                <div class="pt-3 border-top d-flex align-items-center gap-2">
-                                    <span class="rounded-circle d-inline-flex align-items-center justify-content-center bg-primary text-white fw-bold" style="width: 36px; height: 36px;">
+                                <div class="testimonial-author pt-3 d-flex align-items-center gap-2">
+                                    <span class="testimonial-initial" aria-hidden="true">
                                         {{ strtoupper(mb_substr($testimonial->customer_name, 0, 1)) }}
                                     </span>
                                     <span class="fw-bold small text-primary">{{ $testimonial->customer_name }}</span>
@@ -322,39 +294,28 @@
     @endif
 
     {{-- 8. KONTAK DAN LOKASI --}}
-    <section id="kontak" class="section-cream py-5">
+    <section id="kontak" class="section-cream section-contact py-5">
         <div class="container py-lg-4">
             <div class="row g-4 align-items-stretch">
                 <div class="col-lg-6">
-                    <div class="bg-white rounded-4 p-4 p-lg-5 border shadow-sm h-100">
-                        <span class="section-eyebrow mb-2">
-                            <i class="bi bi-geo-alt-fill"></i>Kontak & Lokasi
-                        </span>
-                        <h2 class="display-6 fw-bold text-primary mb-3">Kunjungi & Hubungi Kami</h2>
+                    <div class="contact-info-card h-100">
+                        <span class="section-kicker">Kontak & Lokasi</span>
+                        <h2 class="section-title section-title-contact mb-4">Kunjungi & Hubungi Kami</h2>
 
-                        <ul class="list-unstyled d-flex flex-column gap-3 mb-4">
-                            <li class="d-flex gap-3">
-                                <span class="stat-icon flex-shrink-0 text-primary" style="background-color: var(--irakic-gold-soft);">
-                                    <i class="bi bi-geo-alt-fill"></i>
-                                </span>
+                        <ul class="contact-details list-unstyled mb-4">
+                            <li class="contact-detail">
                                 <div>
                                     <strong class="d-block">Alamat Toko</strong>
                                     <span class="text-muted">{{ $store->address }}</span>
                                 </div>
                             </li>
-                            <li class="d-flex gap-3">
-                                <span class="stat-icon flex-shrink-0 text-primary" style="background-color: var(--irakic-gold-soft);">
-                                    <i class="bi bi-clock-fill"></i>
-                                </span>
+                            <li class="contact-detail">
                                 <div>
                                     <strong class="d-block">Jam Operasional</strong>
                                     <span class="text-muted">{{ $store->operational_hours }}</span>
                                 </div>
                             </li>
-                            <li class="d-flex gap-3">
-                                <span class="stat-icon flex-shrink-0 text-success bg-success-subtle">
-                                    <i class="bi bi-whatsapp"></i>
-                                </span>
+                            <li class="contact-detail">
                                 <div>
                                     <strong class="d-block">WhatsApp</strong>
                                     <span class="text-muted">{{ $store->whatsapp }}</span>
@@ -364,24 +325,24 @@
 
                         <div class="d-flex flex-wrap gap-2">
                             <a href="{{ $store->whatsapp_link }}" target="_blank" rel="noopener noreferrer" class="btn btn-success rounded-pill px-4">
-                                <i class="bi bi-whatsapp me-1"></i>Chat WhatsApp
+                                Chat WhatsApp
                             </a>
                             <a href="{{ $store->shopee_store_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-shopee rounded-pill px-4">
-                                <i class="bi bi-bag-fill me-1"></i>Toko Shopee
+                                Toko Shopee
                             </a>
                             @if($store->tiktok_url)
                                 <a href="{{ $store->tiktok_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-dark rounded-pill px-4">
-                                    <i class="bi bi-tiktok me-1"></i>TikTok
+                                    TikTok
                                 </a>
                             @endif
                             @if($store->instagram_url)
                                 <a href="{{ $store->instagram_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary rounded-pill px-4">
-                                    <i class="bi bi-instagram me-1"></i>Instagram
+                                    Instagram
                                 </a>
                             @endif
                             @if($store->facebook_url)
                                 <a href="{{ $store->facebook_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary rounded-pill px-4">
-                                    <i class="bi bi-facebook me-1"></i>Facebook
+                                    Facebook
                                 </a>
                             @endif
                         </div>
@@ -389,26 +350,24 @@
                 </div>
 
                 <div class="col-lg-6">
-                    <div class="rounded-4 p-4 p-lg-5 text-white h-100 d-flex flex-column justify-content-between shadow-sm" style="background: linear-gradient(135deg, #54131C 0%, #761F2B 100%);">
+                    <div class="contact-map-card h-100 d-flex flex-column justify-content-between">
                         <div>
-                            <span class="badge rounded-pill px-3 py-2 text-dark fw-bold mb-3" style="background-color: var(--irakic-gold);">
-                                <i class="bi bi-map-fill me-1"></i>Lokasi Google Maps
-                            </span>
+                            <span class="contact-map-kicker">Lokasi Google Maps</span>
                             <h3 class="h3 fw-bold text-white mb-3">Temukan Kami di Palembang</h3>
-                            <p class="text-white-50 mb-4">
+                            <p class="text-white mb-4">
                                 {{ $store->address }}. Klik tombol di bawah ini untuk membuka rute langsung menuju Toko Roti Irakic di Google Maps.
                             </p>
                         </div>
 
-                        <div class="p-4 rounded-4" style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16);">
+                        <div class="contact-map-summary p-4 rounded-4">
                             <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
                                 <div>
                                     <div class="fw-bold">{{ $store->store_name }}</div>
-                                    <div class="small text-white-50">{{ $store->operational_hours }}</div>
+                                    <div class="small text-white">{{ $store->operational_hours }}</div>
                                 </div>
                                 @if($store->google_maps_url)
                                     <a href="{{ $store->google_maps_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-gold rounded-pill px-4">
-                                        <i class="bi bi-geo-alt-fill me-1"></i>Buka Google Maps
+                                        Buka Google Maps
                                     </a>
                                 @endif
                             </div>
@@ -585,7 +544,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!trigger) return;
 
         try {
-            const payload = JSON.parse(trigger.dataset.product || '{}');
+            const payload = JSON.parse(trigger.dataset.product || trigger.closest('.irakic-card')?.dataset.product || '{}');
             openProductModal(payload);
         } catch (err) {
             console.error('Gagal membaca detail produk:', err);

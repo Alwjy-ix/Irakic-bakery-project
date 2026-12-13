@@ -70,9 +70,9 @@
 
     {{-- Main Content Area --}}
     <div class="flex-grow-1 d-flex flex-column min-w-0">
-        <header class="bg-white border-bottom px-3 px-lg-4 py-3 d-flex align-items-center justify-content-between gap-3 sticky-top">
+        <header class="admin-topbar bg-white border-bottom px-3 px-lg-4 py-3 d-flex align-items-center justify-content-between gap-3 sticky-top">
             <div class="d-flex align-items-center gap-2">
-                <button class="btn btn-outline-primary btn-sm d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#adminMobileSidebar" aria-controls="adminMobileSidebar">
+                <button class="btn btn-outline-primary btn-sm d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#adminMobileSidebar" aria-controls="adminMobileSidebar" aria-label="Buka menu admin">
                     <i class="bi bi-list fs-5"></i>
                 </button>
                 <h1 class="h4 fw-bold text-primary mb-0">@yield('page_title', 'Dashboard')</h1>
@@ -84,7 +84,7 @@
                 </span>
                 <form method="POST" action="{{ route('logout') }}" class="d-lg-none">
                     @csrf
-                    <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill">
+                    <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill" aria-label="Logout">
                         <i class="bi bi-box-arrow-right"></i>
                     </button>
                 </form>
