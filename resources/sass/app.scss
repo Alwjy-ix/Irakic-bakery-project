@@ -757,6 +757,8 @@ h1, h2, h3, h4, .font-display {
 }
 
 .admin-card {
+    min-width: 0;
+    max-width: 100%;
     border: 1px solid rgba(118, 31, 43, 0.18);
     border-radius: 0.5rem;
     background-color: #fff;
@@ -764,9 +766,61 @@ h1, h2, h3, h4, .font-display {
 }
 
 .admin-card-header {
+    min-width: 0;
     padding: 1rem 1.25rem;
     border-bottom: 1px solid var(--irakic-border);
     background-color: var(--irakic-ivory);
+}
+
+.admin-card-header > * {
+    min-width: 0;
+}
+
+.admin-card .table-responsive {
+    max-width: 100%;
+}
+
+.admin-pagination-footer {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.admin-pagination {
+    max-width: 100%;
+}
+
+.admin-pagination .pagination {
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 0.35rem;
+}
+
+.admin-pagination .page-item {
+    flex: 0 0 auto;
+}
+
+.admin-pagination .page-link {
+    display: inline-flex;
+    min-width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.65rem;
+    border: 1px solid var(--irakic-border);
+    border-radius: 0.5rem !important;
+    background: #fff;
+    color: var(--irakic-maroon);
+}
+
+.admin-pagination .page-item.active .page-link {
+    border-color: var(--irakic-maroon);
+    background: var(--irakic-maroon);
+    color: #fff;
+}
+
+.admin-pagination .page-item.disabled .page-link {
+    background: #f7f7f7;
+    color: #9b8d8f;
 }
 
 .admin-card-header h2 {
@@ -1027,6 +1081,215 @@ h1, h2, h3, h4, .font-display {
     outline: 3px solid var(--irakic-gold);
     outline-offset: 2px;
     box-shadow: none;
+}
+
+@media (max-width: 991.98px) {
+    .admin-shell main {
+        min-width: 0;
+    }
+
+    .admin-shell .flex-grow-1,
+    .admin-shell main,
+    .admin-shell .admin-card {
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .admin-card-header {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .admin-card-header > .btn {
+        width: 100%;
+    }
+
+    .products-filter-actions {
+        align-items: stretch;
+    }
+
+    .products-filter-actions .btn {
+        min-height: 44px;
+    }
+
+    .admin-topbar {
+        min-height: 64px;
+    }
+
+    .admin-topbar h1 {
+        max-width: 58vw;
+        overflow: hidden;
+        font-size: 1.05rem !important;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    #adminMobileSidebar {
+        width: min(88vw, 264px);
+    }
+
+    .dashboard-panel-header {
+        padding: 0.9rem 1rem;
+    }
+
+    .dashboard-panel .card-body {
+        padding: 1rem !important;
+    }
+}
+
+@media (max-width: 1199.98px) {
+    .admin-card-header {
+        flex-wrap: wrap;
+    }
+
+    .admin-card-header > .btn {
+        max-width: 100%;
+    }
+
+    .admin-pagination-footer {
+        overflow-x: auto;
+    }
+
+    .admin-pagination {
+        min-width: max-content;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .dashboard-stat-card {
+        min-height: 112px;
+    }
+
+    .dashboard-header-action {
+        width: 100%;
+    }
+
+    .dashboard-recent-products .card-header > div:last-child,
+    .dashboard-recent-products .card-header > div:last-child .dashboard-header-action {
+        width: 100%;
+    }
+
+    .dashboard-recent-products .table-responsive,
+    .products-table-wrapper {
+        overflow: visible;
+        padding: 0.75rem;
+        background: var(--irakic-ivory);
+    }
+
+    .dashboard-recent-products .dashboard-table,
+    .dashboard-recent-products .dashboard-table tbody,
+    .dashboard-recent-products .dashboard-table tr,
+    .dashboard-recent-products .dashboard-table td,
+    .products-table,
+    .products-table tbody,
+    .products-table tr,
+    .products-table td {
+        display: block;
+        min-width: 0;
+        width: 100%;
+    }
+
+    .dashboard-recent-products .dashboard-table thead,
+    .products-table thead {
+        display: none;
+    }
+
+    .dashboard-recent-products .dashboard-table tbody,
+    .products-table tbody {
+        background: transparent;
+    }
+
+    .dashboard-recent-products .dashboard-table tr,
+    .products-table tr {
+        margin-bottom: 0.75rem;
+        overflow: hidden;
+        border: 1px solid var(--irakic-border);
+        border-radius: 0.85rem;
+        background: #fff;
+    }
+
+    .dashboard-recent-products .dashboard-table td,
+    .products-table td {
+        display: grid;
+        grid-template-columns: minmax(92px, 34%) minmax(0, 1fr);
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem !important;
+        border: 0;
+        border-bottom: 1px solid var(--irakic-border) !important;
+        text-align: left !important;
+        white-space: normal;
+    }
+
+    .dashboard-recent-products .dashboard-table td::before,
+    .products-table td::before {
+        content: attr(data-label);
+        color: var(--irakic-cocoa);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
+
+    .dashboard-recent-products .dashboard-table td:last-child,
+    .products-table td:last-child {
+        border-bottom: 0 !important;
+    }
+
+    .dashboard-recent-products .dashboard-table td .dashboard-table-action,
+    .products-table td .product-row-actions,
+    .products-table td .product-status-control {
+        width: 100%;
+    }
+
+    .products-table td form {
+        min-width: 0;
+    }
+
+    .product-row-actions {
+        justify-content: stretch;
+    }
+
+    .product-row-actions .product-row-action,
+    .product-row-actions form {
+        flex: 1;
+    }
+
+    .product-row-actions form .product-row-action {
+        width: 100%;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .admin-shell main {
+        padding: 0.75rem !important;
+    }
+
+    .admin-topbar {
+        padding: 0.65rem 0.75rem !important;
+    }
+
+    .dashboard-panel-header {
+        flex-direction: column;
+        align-items: stretch !important;
+    }
+
+    .dashboard-panel-header .dashboard-header-action {
+        width: 100%;
+    }
+
+    .dashboard-panel .card-body {
+        padding: 0.75rem !important;
+    }
+
+    .dashboard-panel canvas {
+        max-height: 300px;
+    }
+
+    .dashboard-recent-products .table-responsive,
+    .products-table-wrapper {
+        padding: 0.5rem;
+    }
 }
 
 /* Login */

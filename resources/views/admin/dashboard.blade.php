@@ -125,7 +125,7 @@
                 <tbody>
                     @forelse($recentProducts as $product)
                         <tr>
-                            <td>
+                            <td data-label="Produk">
                                 <div class="d-flex align-items-center gap-2">
                                     <img src="{{ $product->image_url }}" alt="{{ $product->name }}" width="44" height="44" class="rounded-3 object-fit-cover border">
                                     <div>
@@ -136,19 +136,19 @@
                                     </div>
                                 </div>
                             </td>
-                            <td>{{ $product->category?->name ?? '-' }}</td>
-                            <td class="fw-semibold">{{ $product->formatted_price }}</td>
-                            <td>
+                            <td data-label="Kategori">{{ $product->category?->name ?? '-' }}</td>
+                            <td data-label="Harga Produk" class="fw-semibold">{{ $product->formatted_price }}</td>
+                            <td data-label="Status Produk">
                                 <span class="badge {{ $product->isActive() ? 'bg-success' : 'bg-secondary' }} rounded-pill">
                                     {{ $product->isActive() ? 'Aktif' : 'Tidak Aktif' }}
                                 </span>
                             </td>
-                            <td>
+                            <td data-label="Ketersediaan">
                                 <span class="badge {{ $product->isAvailable() ? 'bg-info text-dark' : 'bg-warning text-dark' }} rounded-pill">
                                     {{ $product->isAvailable() ? 'Tersedia' : 'Tidak Tersedia' }}
                                 </span>
                             </td>
-                            <td class="text-end">
+                            <td data-label="Tindakan" class="text-end">
                                 <a href="{{ route('admin.products.edit', $product) }}" class="btn btn-outline-primary rounded-pill dashboard-table-action" aria-label="Ubah produk {{ $product->name }}">
                                     Ubah Produk
                                 </a>

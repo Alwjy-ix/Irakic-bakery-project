@@ -16,11 +16,11 @@
         </div>
         <div class="card-body p-3 p-lg-4">
             <form method="GET" action="{{ route('admin.products.index') }}" class="row g-2 align-items-end">
-                <div class="col-12 col-md-4">
+                <div class="col-12 col-lg-6 col-xl-3">
                     <label for="search" class="form-label small fw-semibold mb-1">Cari Produk</label>
                     <input type="search" class="form-control" id="search" name="search" value="{{ $search }}" placeholder="Nama produk...">
                 </div>
-                <div class="col-12 col-sm-6 col-md-3">
+                <div class="col-12 col-sm-6 col-lg-6 col-xl-3">
                     <label for="category_id" class="form-label small fw-semibold mb-1">Kategori</label>
                     <select class="form-select" id="category_id" name="category_id">
                         <option value="">Semua Kategori</option>
@@ -31,7 +31,7 @@
                         @endforeach
                     </select>
                 </div>
-                <div class="col-12 col-sm-6 col-md-3">
+                <div class="col-12 col-sm-6 col-lg-6 col-xl-3">
                     <label for="publication_status" class="form-label small fw-semibold mb-1">Status Publikasi</label>
                     <select class="form-select" id="publication_status" name="publication_status">
                         <option value="">Semua Status</option>
@@ -39,7 +39,7 @@
                         <option value="inactive" @selected($status === 'inactive')>Tidak Aktif</option>
                     </select>
                 </div>
-                <div class="col-12 col-md-2 d-flex gap-2">
+                <div class="col-12 col-lg-6 col-xl-3 d-flex gap-2 products-filter-actions">
                     <button type="submit" class="btn btn-outline-primary flex-grow-1">Terapkan Filter</button>
                     <a href="{{ route('admin.products.index') }}" class="btn btn-light border" title="Reset filter" aria-label="Reset filter">Reset</a>
                 </div>
@@ -52,7 +52,7 @@
             <h2 class="h5 fw-bold mb-1">Produk</h2>
             <p class="small text-muted mb-0">Status memberi tahu kondisi saat ini; tombol di sampingnya mengubah kondisi tersebut.</p>
         </div>
-        <div class="table-responsive">
+        <div class="table-responsive products-table-wrapper">
             <table class="table admin-data-table products-table align-middle mb-0">
                 <thead>
                     <tr>
@@ -68,7 +68,7 @@
                 <tbody>
                     @forelse($products as $product)
                         <tr>
-                            <td>
+                            <td data-label="Produk">
                                 <div class="d-flex align-items-center gap-3">
                                     <img src="{{ $product->image_url }}" alt="{{ $product->name }}" width="54" height="54" class="rounded-3 object-fit-cover border flex-shrink-0">
                                     <div>
@@ -79,9 +79,9 @@
                                     </div>
                                 </div>
                             </td>
-                            <td>{{ $product->category?->name ?? '-' }}</td>
-                            <td class="fw-semibold text-primary">{{ $product->display_price }}</td>
-                            <td>
+                            <td data-label="Kategori">{{ $product->category?->name ?? '-' }}</td>
+                            <td data-label="Harga" class="fw-semibold text-primary">{{ $product->display_price }}</td>
+                            <td data-label="Publikasi">
                                 <form method="POST" action="{{ route('admin.products.toggle-publication', $product) }}">
                                     @csrf
                                     @method('PATCH')
@@ -95,7 +95,7 @@
                                     </div>
                                 </form>
                             </td>
-                            <td>
+                            <td data-label="Ketersediaan">
                                 <form method="POST" action="{{ route('admin.products.toggle-availability', $product) }}">
                                     @csrf
                                     @method('PATCH')
@@ -109,7 +109,7 @@
                                     </div>
                                 </form>
                             </td>
-                            <td>
+                            <td data-label="Unggulan">
                                 <form method="POST" action="{{ route('admin.products.toggle-featured', $product) }}">
                                     @csrf
                                     @method('PATCH')
@@ -123,7 +123,7 @@
                                     </div>
                                 </form>
                             </td>
-                            <td class="text-end">
+                            <td data-label="Aksi" class="text-end">
                                 <div class="product-row-actions">
                                     <a href="{{ route('admin.products.edit', $product) }}" class="btn btn-sm btn-outline-primary product-row-action">
                                         Edit
@@ -149,8 +149,49 @@
             </table>
         </div>
         @if($products->hasPages())
-            <div class="card-footer bg-white border-top py-3">
-                {{ $products->links() }}
+            <div class="card-footer admin-pagination-footer bg-white border-top py-3">
+                <nav class="admin-pagination" aria-label="Navigasi halaman">
+                    <ul class="pagination mb-0">
+                        @if ($products->onFirstPage())
+                            <li class="page-item disabled"><span class="page-link" aria-hidden="true">&lsaquo;</span></li>
+                        @else
+                            <li class="page-item"><a class="page-link" href="{{ $products->previousPageUrl() }}" rel="prev" aria-label="Halaman sebelumnya">&lsaquo;</a></li>
+                        @endif
+
+                        @php
+                            $startPage = max(1, $products->currentPage() - 2);
+                            $endPage = min($products->lastPage(), $products->currentPage() + 2);
+                        @endphp
+
+                        @if ($startPage > 1)
+                            <li class="page-item"><a class="page-link" href="{{ $products->url(1) }}">1</a></li>
+                            @if ($startPage > 2)
+                                <li class="page-item disabled"><span class="page-link">&hellip;</span></li>
+                            @endif
+                        @endif
+
+                        @for ($page = $startPage; $page <= $endPage; $page++)
+                            @if ($page == $products->currentPage())
+                                <li class="page-item active" aria-current="page"><span class="page-link">{{ $page }}</span></li>
+                            @else
+                                <li class="page-item"><a class="page-link" href="{{ $products->url($page) }}">{{ $page }}</a></li>
+                            @endif
+                        @endfor
+
+                        @if ($endPage < $products->lastPage())
+                            @if ($endPage < $products->lastPage() - 1)
+                                <li class="page-item disabled"><span class="page-link">&hellip;</span></li>
+                            @endif
+                            <li class="page-item"><a class="page-link" href="{{ $products->url($products->lastPage()) }}">{{ $products->lastPage() }}</a></li>
+                        @endif
+
+                        @if ($products->hasMorePages())
+                            <li class="page-item"><a class="page-link" href="{{ $products->nextPageUrl() }}" rel="next" aria-label="Halaman berikutnya">&rsaquo;</a></li>
+                        @else
+                            <li class="page-item disabled"><span class="page-link" aria-hidden="true">&rsaquo;</span></li>
+                        @endif
+                    </ul>
+                </nav>
             </div>
         @endif
     </div>
