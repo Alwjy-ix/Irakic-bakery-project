@@ -20,7 +20,7 @@
 
     @if($products->hasPages())
         <div class="mt-4 d-flex justify-content-center js-catalog-pagination">
-            {{ $products->fragment('katalog')->links() }}
+            {{ $products->fragment('katalog')->links('vendor.pagination.irakic') }}
         </div>
     @endif
 @endif
