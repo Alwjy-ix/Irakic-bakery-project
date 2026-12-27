@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\CloudinaryImage;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
@@ -50,6 +51,14 @@ class StoreSetting extends Model
 
     public function getLogoUrlAttribute(): ?string
     {
+        if ($this->logo && CloudinaryImage::isCloudinary($this->logo)) {
+            return CloudinaryImage::url($this->logo);
+        }
+
+        if ($this->logo && filter_var($this->logo, FILTER_VALIDATE_URL)) {
+            return $this->logo;
+        }
+
         if ($this->logo && Storage::disk('public')->exists($this->logo)) {
             return asset('storage/'.$this->logo);
         }

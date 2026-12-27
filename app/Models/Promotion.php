@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\CloudinaryImage;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -33,6 +34,14 @@ class Promotion extends Model
 
     public function getImageUrlAttribute(): ?string
     {
+        if ($this->image && CloudinaryImage::isCloudinary($this->image)) {
+            return CloudinaryImage::url($this->image);
+        }
+
+        if ($this->image && filter_var($this->image, FILTER_VALIDATE_URL)) {
+            return $this->image;
+        }
+
         if ($this->image && Storage::disk('public')->exists($this->image)) {
             return asset('storage/'.$this->image);
         }

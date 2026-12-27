@@ -65,7 +65,7 @@
                 </div>
                 <div class="col-lg-6">
                     <div class="irakic-hero-banner-frame">
-                        <img src="{{ asset('storage/products/sample-roti-tawar.jpg') }}" alt="Roti tawar Irakic Bakery">
+                        <img src="{{ asset('images/sample-roti-tawar.jpg') }}" alt="Roti tawar Irakic Bakery">
                     </div>
                 </div>
             </div>

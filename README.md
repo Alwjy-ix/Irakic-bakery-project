@@ -6,7 +6,7 @@ Aplikasi web resmi **Toko Roti Irakic** (Palembang) yang dikembangkan menggunaka
 
 ### 1. Landing Page Publik (`/`)
 - **Navbar** responsif dengan logo, navigasi per bagian, tautan ke katalog, dan tautan toko Shopee.
-- **Hero Banner** dengan gambar banner, headline, slogan, serta tombol ajakan ke katalog & Shopee.
+- **Hero** dengan foto produk roti, headline, slogan, jam operasional dari pengaturan toko, serta tombol ajakan ke katalog & Shopee.
 - **Profil Toko** berisi deskripsi, sejarah singkat, keunggulan produk, dan informasi produk yang dijual.
 - **Produk Unggulan** yang dipilih oleh admin (hanya produk aktif yang ditampilkan).
 - **Katalog Produk** dengan pencarian nama produk, filter kategori, pengurutan harga (termurah/termahal), pagination, dan label ketersediaan.
@@ -20,7 +20,7 @@ Aplikasi web resmi **Toko Roti Irakic** (Palembang) yang dikembangkan menggunaka
 - **Kelola Produk & Variasi**: CRUD produk, unggah gambar tervalidasi (`jpg`, `jpeg`, `png`, `webp`), toggle status publikasi (`aktif`/`tidak aktif`), status ketersediaan (`tersedia`/`tidak tersedia`), penanda produk unggulan, serta tambah/ubah/hapus variasi harga produk.
 - **Kelola Kategori**: CRUD kategori dengan proteksi agar kategori yang masih digunakan oleh produk tidak dapat dihapus.
 - **Kelola Promosi & Testimoni**: CRUD promosi (termasuk unggah gambar & periode) dan testimoni pelanggan.
-- **Kelola Konten & Profil Toko**: Ubah nama toko, logo, headline, slogan, hero banner, profil, sejarah, keunggulan, kontak WhatsApp, alamat, Google Maps, jam operasional, dan tautan media sosial/Shopee.
+- **Kelola Konten & Profil Toko**: Ubah nama toko, logo, headline, slogan, profil, sejarah, keunggulan, kontak WhatsApp, alamat, Google Maps, jam operasional, dan tautan media sosial/Shopee.
 
 ## Cara Menjalankan Secara Lokal (XAMPP)
 
@@ -43,6 +43,7 @@ Aplikasi web resmi **Toko Roti Irakic** (Palembang) yang dikembangkan menggunaka
    npm install
    npm run build
    ```
+   Jika aplikasi menampilkan `MissingAppKeyException`, pastikan `.env` memiliki `APP_KEY`. Jalankan `php artisan key:generate --force` dan jangan gunakan kunci produksi pada repositori publik. Karena `.env` tidak disertakan dalam Git, perintah ini wajib dijalankan pada setiap clone/laptop baru.
 4. Jalankan server lokal:
    ```bash
    php artisan serve
