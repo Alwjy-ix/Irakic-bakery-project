@@ -4,9 +4,9 @@
     {{-- 1. NAVBAR --}}
     <nav id="mainNavbar" class="navbar navbar-expand-lg irakic-navbar sticky-top py-2">
         <div class="container">
-            <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-primary" href="#beranda">
+            <a class="navbar-brand irakic-brand d-flex align-items-center gap-2 fw-bold text-primary" href="#beranda">
                 @if($store->logo_url)
-                    <img src="{{ $store->logo_url }}" alt="Logo {{ $store->store_name }}" width="42" height="42" class="rounded-3 object-fit-cover border">
+                    <img src="{{ $store->logo_url }}" alt="Logo {{ $store->store_name }}" width="52" height="52" class="irakic-brand-logo">
                 @else
                     <span class="badge bg-primary rounded-3 p-2"><i class="bi bi-shop fs-5"></i></span>
                 @endif
@@ -45,38 +45,36 @@
         </div>
     </nav>
 
-    {{-- 2. HERO BANNER --}}
-    <header id="beranda" class="irakic-hero py-5 py-lg-6">
-        <div class="container py-lg-4">
-            <div class="row justify-content-center">
-                <div class="col-lg-10 col-xl-9 text-center">
-                    <h1 class="display-4 fw-bold text-white mb-3">{{ $store->headline }}</h1>
-                    <p class="lead text-white mb-4 fs-5">{{ $store->slogan }}</p>
+    {{-- 2. HERO PRODUK --}}
+    <header id="beranda" class="irakic-hero">
+        <div class="container">
+            <div class="row align-items-stretch g-0">
+                <div class="col-lg-6 irakic-hero-copy d-flex flex-column justify-content-center">
+                    <p class="irakic-hero-kicker mb-3">Toko Roti Lokal <span>/</span> Palembang</p>
+                    <h1 class="display-3 fw-bold mb-3">{{ $store->headline }}</h1>
+                    <p class="lead mb-4 fs-5">{{ $store->slogan }}</p>
 
-                    <div class="d-flex flex-column flex-sm-row justify-content-center align-items-stretch gap-3">
-                        <a href="#katalog" class="btn btn-gold btn-lg rounded-pill px-4">
+                    <div class="d-flex flex-column flex-sm-row align-items-stretch gap-3">
+                        <a href="#katalog" class="btn btn-maroon btn-lg rounded-pill px-4">
                             <i class="bi bi-basket2-fill me-2"></i>Lihat Katalog
                         </a>
-                        <a href="{{ $store->shopee_store_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-lg rounded-pill px-4">
+                        <a href="{{ $store->shopee_store_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-lg rounded-pill px-4">
                             <i class="bi bi-bag-check-fill me-2"></i>Beli di Shopee
                         </a>
                     </div>
                 </div>
-            </div>
-            <div class="row mt-4 mt-lg-5">
-                <div class="col-12">
+                <div class="col-lg-6">
                     <div class="irakic-hero-banner-frame">
-                        @if($store->hero_banner_url)
-                            <img src="{{ $store->hero_banner_url }}" alt="Banner {{ $store->store_name }}">
-                        @else
-                            <div class="irakic-hero-banner-fallback text-center text-white">
-                                <h2 class="h3">{{ $store->store_name }}</h2>
-                                <p class="mb-0">{{ $store->slogan }}</p>
-                            </div>
-                        @endif
+                        <img src="{{ asset('storage/products/sample-roti-tawar.jpg') }}" alt="Roti tawar Irakic Bakery">
                     </div>
                 </div>
             </div>
+        </div>
+        <div class="irakic-hero-facts" aria-label="Kategori dan jam operasional">
+            <div>01 <span>Roti &amp; Kue</span></div>
+            <div>02 <span>Pempek Palembang</span></div>
+            <div>03 <span>Kopi &amp; Minuman</span></div>
+            <div><span>{{ $store->operational_hours }}</span></div>
         </div>
     </header>
 
@@ -257,6 +255,25 @@
             </div>
         </section>
     @endif
+
+    <section class="bulk-purchase-strip" aria-labelledby="bulk-purchase-title">
+        <div class="container">
+            <div class="bulk-purchase-content">
+                <div class="bulk-purchase-copy">
+                    <h2 id="bulk-purchase-title">Pembelian Jumlah Besar</h2>
+                    <p>Untuk pembelian dalam jumlah besar, seperti reseller, distributor, atau kebutuhan acara, silakan hubungi kami melalui WhatsApp.</p>
+                </div>
+                <a
+                    href="{{ rtrim($store->whatsapp_link, '/') }}?text={{ rawurlencode('Halo Irakic Bakery, saya ingin bertanya tentang pembelian dalam jumlah besar.') }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn bulk-purchase-button"
+                >
+                    Chat via WhatsApp ↗
+                </a>
+            </div>
+        </div>
+    </section>
 
     {{-- 7. TESTIMONI PELANGGAN --}}
     @if($testimonials->isNotEmpty())

@@ -15,7 +15,6 @@ class StoreSetting extends Model
         'logo',
         'headline',
         'slogan',
-        'hero_banner',
         'description',
         'history',
         'advantages',
@@ -45,7 +44,7 @@ class StoreSetting extends Model
             'google_maps_url' => 'https://maps.google.com/?q=Jl.+Ahmad+Yani+Lorong+Amilin+No.+200+Palembang',
             'operational_hours' => 'Buka Setiap Hari, 07.00 - 21.00 WIB',
             'tiktok_url' => 'https://www.tiktok.com/@irakic_bakery',
-            'shopee_store_url' => 'https://shopee.co.id',
+            'shopee_store_url' => 'https://shopee.co.id/irakicpempekdankuepalembang',
         ]);
     }
 
@@ -53,15 +52,6 @@ class StoreSetting extends Model
     {
         if ($this->logo && Storage::disk('public')->exists($this->logo)) {
             return asset('storage/'.$this->logo);
-        }
-
-        return null;
-    }
-
-    public function getHeroBannerUrlAttribute(): ?string
-    {
-        if ($this->hero_banner && Storage::disk('public')->exists($this->hero_banner)) {
-            return asset('storage/'.$this->hero_banner);
         }
 
         return null;

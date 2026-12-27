@@ -36,7 +36,6 @@ class DatabaseSeeder extends Seeder
                 'logo' => 'store/logo.jpeg',
                 'headline' => 'Roti Berkualitas Setiap Hari',
                 'slogan' => 'Pilihan Lezat untuk Keluarga — Bakery, Pempek & Coffee',
-                'hero_banner' => 'store/hero-banner.png',
                 'description' => 'Toko Roti Irakic adalah usaha kuliner kebanggaan warga Palembang yang menghadirkan aneka roti lembut, kue pilihan, pempek khas Palembang, serta sajian kopi nikmat setiap hari.',
                 'history' => 'Berawal dari resep keluarga dan kecintaan terhadap cita rasa roti rumahan yang autentik, Irakic Bakery terus berkembang melayani pelanggan secara langsung di Jalan Ahmad Yani Palembang maupun pemesanan online melalui Shopee dan TikTok.',
                 'advantages' => "Bahan Berkualitas — Dipilih dari tepung, mentega, dan bahan segar terbaik.\nRasa Istimewa — Diracik dengan resep khas yang disukai seluruh anggota keluarga.\nSelalu Fresh — Dipanggang hangat setiap hari tanpa pengawet berlebih.\nPilihan Keluarga — Lengkap dengan roti, pempek Palembang, dan kopi nikmat.",
@@ -48,7 +47,7 @@ class DatabaseSeeder extends Seeder
                 'tiktok_url' => 'https://www.tiktok.com/@irakic_bakery',
                 'instagram_url' => 'https://www.instagram.com/irakic_bakery',
                 'facebook_url' => null,
-                'shopee_store_url' => 'https://shopee.co.id',
+                'shopee_store_url' => 'https://shopee.co.id/irakicpempekdankuepalembang',
             ]
         );
 

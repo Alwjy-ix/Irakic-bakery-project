@@ -27,20 +27,12 @@ class StoreSettingController extends Controller
         $store = StoreSetting::query()->first();
         $data = $request->validated();
 
-        unset($data['logo'], $data['hero_banner']);
+        unset($data['logo']);
 
         if ($request->hasFile('logo')) {
             $data['logo'] = $this->imageUploadService->replace(
                 $request->file('logo'),
                 $store?->logo,
-                'store'
-            );
-        }
-
-        if ($request->hasFile('hero_banner')) {
-            $data['hero_banner'] = $this->imageUploadService->replace(
-                $request->file('hero_banner'),
-                $store?->hero_banner,
                 'store'
             );
         }

@@ -41,7 +41,6 @@ class StoreSettingRequest extends FormRequest
             'facebook_url' => ['nullable', 'url', 'max:500'],
             'shopee_store_url' => ['required', 'url', 'max:500'],
             'logo' => ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
-            'hero_banner' => ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ];
     }
 
@@ -68,9 +67,6 @@ class StoreSettingRequest extends FormRequest
             'logo.image' => 'Logo harus berupa file gambar.',
             'logo.mimes' => 'Format logo harus JPG, JPEG, PNG, atau WebP.',
             'logo.max' => 'Ukuran logo maksimal 5 MB.',
-            'hero_banner.image' => 'Hero banner harus berupa file gambar.',
-            'hero_banner.mimes' => 'Format hero banner harus JPG, JPEG, PNG, atau WebP.',
-            'hero_banner.max' => 'Ukuran hero banner maksimal 5 MB.',
         ];
     }
 }

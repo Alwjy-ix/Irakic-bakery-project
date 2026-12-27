@@ -259,14 +259,12 @@ class AdminManagementBlackBoxTest extends TestCase
             'tiktok_url' => 'https://www.tiktok.com/@irakic_bakery',
             'shopee_store_url' => 'https://shopee.co.id/irakic',
             'logo' => $this->fakePng('logo.png'),
-            'hero_banner' => $this->fakePng('banner.png'),
         ])->assertRedirect(route('admin.store-settings.edit'));
 
         $store = StoreSetting::current();
         $this->assertSame('Irakic Bakery Palembang', $store->store_name);
         $this->assertSame('083802765390', $store->whatsapp);
         Storage::disk('public')->assertExists($store->logo);
-        Storage::disk('public')->assertExists($store->hero_banner);
 
         // Invalid whatsapp validation
         $this->put(route('admin.store-settings.update'), [

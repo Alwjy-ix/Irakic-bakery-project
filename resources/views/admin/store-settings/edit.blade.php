@@ -11,12 +11,12 @@
         <p class="store-settings-required-note mb-3"><span class="text-danger">*</span> wajib diisi</p>
 
         <div class="row g-4">
-            {{-- Identitas & Hero Banner --}}
+            {{-- Identitas --}}
             <div class="col-12 col-xl-6">
                 <div class="card admin-card">
                     <div class="card-header admin-card-header">
-                        <h2 class="h5 fw-bold mb-1">Identitas & Hero Banner</h2>
-                        <p class="text-muted small mb-0">Atur nama toko, teks utama, logo, dan gambar pembuka halaman.</p>
+                        <h2 class="h5 fw-bold mb-1">Identitas</h2>
+                        <p class="text-muted small mb-0">Atur nama toko, teks utama, dan logo.</p>
                     </div>
                     <div class="card-body p-4">
                         <div class="form-group-box">
@@ -63,23 +63,6 @@
                                 </div>
                             </div>
 
-                            <div>
-                                <label for="hero_banner" class="form-label fw-semibold">Foto Hero Banner <span class="optional-label">(opsional)</span></label>
-                                <p class="field-land-location mb-2">Tampil di: banner utama halaman landing.</p>
-                                <input type="file" class="form-control @error('hero_banner') is-invalid @enderror" id="hero_banner" name="hero_banner" accept=".jpg,.jpeg,.png,.webp">
-                                <p class="field-help mb-0">Format JPG, PNG, atau WebP. Maksimal 5 MB. Kosongkan jika tidak ingin mengganti.</p>
-                                @error('hero_banner')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                                @if($store->hero_banner_url)
-                                    <div class="image-preview mt-3">
-                                        <span class="image-preview-label">Gambar saat ini</span>
-                                        <img src="{{ $store->hero_banner_url }}" alt="Hero Banner saat ini" class="store-settings-preview store-settings-preview-wide rounded-3 border">
-                                    </div>
-                                @endif
-                                <div class="image-preview mt-3 d-none" data-new-preview-for="hero_banner">
-                                    <span class="image-preview-label">Gambar baru</span>
-                                    <img src="" alt="Pratinjau hero banner baru" class="store-settings-preview store-settings-preview-wide rounded-3 border">
-                                </div>
-                            </div>
                         </div>
                     </div>
                 </div>
